@@ -13,8 +13,17 @@ O Java moderno se apoia em três interfaces funcionais nativas (pacote `java.uti
 * **Método principal:** `.test(T t)`
 * **Onde roda no Stream:** Dentro do método `.filter()`.
 
-```java
+  ```java
 // Exemplo prático de validação de placas desenvolvido nos testes:
 Predicate<String> placa = p -> p.startsWith("P");
 System.out.println(placa.test("ABC-1234")); // Retorna false
 System.out.println(placa.test("PBC-1234")); // Retorna true
+
+  ### 1. Function (O Transformador/mapador)
+* **O que faz:** Recebe um valor(t), e transforma em um (r)
+* **Método principal:** `.apply(t)
+* **Onde roda no Stream:** Dentro do método `.map()`.
+
+
+
+
