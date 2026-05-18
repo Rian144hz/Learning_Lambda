@@ -1,29 +1,50 @@
-# Learning Lambda & Java Stream API
+# As Três Engrenagens Principais & Aplicação Prática
 
-Repositório dedicado ao estudo e consolidação dos pilares da **Programação Funcional** no Java. Aqui estão contidos os testes práticos desenvolvidos para compreender o funcionamento das **Expressões Lambda**, das **Interfaces Funcionais (`Predicate`, `Function`, `Consumer`)** e da esteira de processamento de dados **`Stream API`**.
+No Java funcional, o pacote `java.util.function` se baseia em três pilares fundamentais. Veja a definição dos três juntos e como eles se aplicam diretamente na linha de produção da **Stream API**.
 
 ---
 
-## As Três Engrenagens Principais
+## 🛠️ 1. Os Três Pilares (Definição Lateral)
 
-O Java moderno se apoia em três interfaces funcionais nativas (pacote `java.util.function`) para operar dentro dos fluxos de dados. Cada uma possui um papel cirúrgico:
+* **`Predicate<T>` (O Filtro):** Recebe um valor e avalia uma condição. Retorna estritamente um booleano (`true` ou `false`). É o método `.test()`.
+* **`Function<T, R>` (O Transformador):** Recebe um valor do tipo `T` e transforma em um resultado do tipo `R`. É o método `.apply()`.
+* **`Consumer<T>` (O Consumidor):** Recebe o valor, executa uma ação final com ele (como um print) e não retorna nada (`void`). É o método `.accept()`.
 
-### 1. Predicate (O Filtro/Sensor)
-* **O que faz:** Recebe um valor, avalia uma condição e retorna estritamente um booleano (`true` ou `false`). Funciona como um `if/else` encapsulado.
-* **Método principal:** `.test(T t)`
-* **Onde roda no Stream:** Dentro do método `.filter()`.
+---
 
-  ```java
-// Exemplo prático de validação de placas desenvolvido nos testes:
-Predicate<String> placa = p -> p.startsWith("P");
-System.out.println(placa.test("ABC-1234")); // Retorna false
-System.out.println(placa.test("PBC-1234")); // Retorna true
+## 2. Como Aplicar Tudo Junto na Esteira (`Stream`)
 
-  ### 1. Function (O Transformador/mapador)
-* **O que faz:** Recebe um valor(t), e transforma em um (r)
-* **Método principal:** `.apply(t)
-* **Onde roda no Stream:** Dentro do método `.map()`.
+Na **Stream API**, esses três pilares entram em ação de forma encadeada. O `Predicate` filtra, a `Function` transforma o que sobrou, e o `Consumer` finaliza e fecha a esteira:
 
+```java
+package application;
 
+import java.util.Arrays;
+import java.util.List;
 
+public class TestEsteira {
+    public static void main(String[] args) {
+        // Dados brutos entrando na linha de produção
+        List<Double> viagens = Arrays.asList(50.0, 120.0, 80.0, 300.0, 150.0);
 
+        System.out.println("------ PROCESSANDO DADOS ------");
+
+        viagens.stream()
+            // 1. PREDICATE (Filtro): Só deixa passar KMs maiores que 100
+            .filter(km -> km > 100) 
+            
+            // 2. FUNCTION (Transformador): Pega o número e converte em texto (Double -> String)
+            .map(km -> "Rota longa detectada: " + km + " KM") 
+            
+            // 3. CONSUMER (Consumidor): Pega o texto e faz a ação final de printar (void)
+            .forEach(rota -> System.out.println(rota)); 
+    }
+}
+
+[ Dados Brutos ] -> [ 50.0, 120.0, 80.0, 300.0, 150.0 ]
+                           |
+     .filter(...)          -> PREDICATE  (Barra o 50.0 e o 80.0)
+                           |
+     .map(...)             -> FUNCTION   (Converte os números restantes em Strings)
+                           |
+     .forEach(...)         -> CONSUMER   (Printa na tela e FECHA a esteira)
